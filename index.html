@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reasons Why I Love You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffb3c6, #ff8fab);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      color: #b30059;
+      margin-top: 40px;
+      font-size: 3rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 30px;
+    }
+
+    .card {
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border-radius: 15px;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .card-front {
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .card-back {
+      background: linear-gradient(45deg, #c2185b, #e91e63);
+      transform: rotateY(180deg);
+      line-height: 1.6;
+    }
+
+    .popup-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 15px 40px;
+      background: linear-gradient(to right, #b30059, #ff4081);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(179, 0, 89, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .popup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(179, 0, 89, 0.6);
+    }
+
+    .popup-btn:active {
+      transform: translateY(1px);
+    }
+
+    .popup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .popup-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Heart animation */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -20px;
+        opacity: 0;
+        transform: rotate(45deg) scale(0.5);
+      }
+      20% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: rotate(45deg) scale(1.2);
+      }
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: #c2185b;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      text-align: center;
+      z-index: 100;
+      max-width: 80%;
+      animation: popIn 0.5s;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .popup h2 {
+      margin: 0 0 20px;
+      font-size: 2rem;
+    }
+
+    .popup p {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 50;
+      backdrop-filter: blur(5px);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #c2185b;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: 24px;
+      animation: floatNote 3s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatNote {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100px) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      opacity: 0;
+      z-index: 999;
+      animation: confettiFall 5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 30px;
+      animation: floatHeart 4s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-20px) rotate(10deg);
+      }
+    }
+    
+    .audio-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 25px rgba(194, 24, 91, 0.3);
+      z-index: 1000;
+      display: none;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.5s ease;
+      overflow: hidden;
+    }
+
+    .audio-player::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #ff4d6d, #ff758f, #c2185b, #e91e63);
+      animation: progressBar 15s linear infinite;
+      background-size: 300% 100%;
+    }
+
+    @keyframes progressBar {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .audio-player:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(194, 24, 91, 0.4);
+    }
+
+    .audio-player audio {
+      width: 100%;
+      height: 50px;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    /* Custom audio controls */
+    audio::-webkit-media-controls-panel {
+      background: linear-gradient(to right, #ffb3c6, #ff8fab);
+      border-radius: 15px;
+      padding: 5px 10px;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-mute-button {
+      background-color: #b30059;
+      border-radius: 50%;
+      color: white;
+    }
+
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display {
+      color: #b30059;
+      font-weight: bold;
+    }
+
+    audio::-webkit-media-controls-timeline {
+      background-color: #ffb3c6;
+      border-radius: 10px;
+      height: 6px;
+      margin: 0 10px;
+    }
+
+    audio::-webkit-media-controls-volume-slider {
+      background-color: #ffb3c6;
+      border-radius: 10px;
+      height: 6px;
+    }
+
+    .now-playing {
+      font-size: 14px;
+      color: #b30059;
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .now-playing::before {
+      content: '♪';
+      margin-right: 8px;
+      font-size: 16px;
+      color: #ff4d6d;
+      animation: pulse 1.5s infinite;
+    }
+
+    .close-player {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #b30059;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .close-player:hover {
+      transform: scale(1.2);
+      color: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-heart" style="top: 10%; left: 5%;">💖</div>
+  <div class="floating-heart" style="top: 15%; right: 8%; animation-delay: 0.5s;">💗</div>
+  <div class="floating-heart" style="top: 80%; left: 10%; animation-delay: 1s;">💓</div>
+  <div class="floating-heart" style="bottom: 10%; right: 5%; animation-delay: 1.5s;">💞</div>
+
+  <h1>❤️ Reasons Why I Love You ❤️</h1>
+
+  <div class="container">
+    <div class="card" data-song="first.m4a">
+      <div class="card-inner">
+        <div class="card-front">#1</div>
+        <div class="card-back">You always make me smile and when you smile it gives me strength to fight with any situation 😊</div>
+      </div>
+    </div>
+    <div class="card" data-song="second.m4a">
+      <div class="card-inner">
+        <div class="card-front">#2</div>
+        <div class="card-back">You're my safe space and I feel safe when I am with you and I want to live there forever 🫶</div>
+      </div>
+    </div>
+    <div class="card" data-song="third.m4a">
+      <div class="card-inner">
+        <div class="card-front">#3</div>
+        <div class="card-back">Your laugh is my favorite sound and I will do anything in order to make you laugh every single day 24/7 😍</div>
+      </div>
+    </div>
+    <div class="card" data-song="fourth.m4a">
+      <div class="card-inner">
+        <div class="card-front">#4</div>
+        <div class="card-back">You're drop-dead gorgeous and when I see you in your attire it blows up my mind and I forgot everything.😘</div>
+      </div>
+    </div>
+    <div class="card" data-song="fifth.m4a">
+      <div class="card-inner">
+        <div class="card-front">#5</div>
+        <div class="card-back">I love you because I love your simplicity and the way you talk to me, care for me, smile in front of me, supports me and every everyy thing 💕</div>
+      </div>
+    </div>
+    <div class="card" data-song="six.m4a">
+      <div class="card-inner">
+        <div class="card-front">#6</div>
+        <div class="card-back">You're the best thing that ever happened to me and I want that this thing will continue untill my last breathe 💖</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="audio-player" id="audioPlayer">
+    <button class="close-player" onclick="closePlayer()">×</button>
+    <div class="now-playing">Now Playing</div>
+    <audio id="currentAudio" controls></audio>
+  </div>
+
+  <button class="popup-btn" onclick="showPopup()">Final Surprise 💌</button>
+
+  <div class="overlay" id="overlay" onclick="hidePopup()"></div>
+
+  <div class="popup" id="popup">
+    <button class="close-btn" onclick="hidePopup()">×</button>
+    <h2>I love you more than words can say 💗</h2>
+    <p>You're my person, my peace, and my forever love. Every moment with you feels like a beautiful dream I never want to wake up from. 🌹</p>
+    <p>You are mine and I will be with you forever and ever.</p>
+    <div style="margin-top: 20px; font-size: 40px;">❤️🧿🤍</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <audio id="backgroundMusic">
+    <source src="seventh.m4a" type="audio/mp4">
+  </audio>
+
+  <script>
+    // Heart animation
+    const heartContainer = document.getElementById('hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      heart.style.opacity = Math.random() * 0.5 + 0.3;
+      heart.style.width = (15 + Math.random() * 15) + 'px';
+      heart.style.height = heart.style.width;
+      heart.style.background = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+      heartContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 200);
+
+    // Audio elements
+    const audioPlayer = document.getElementById('audioPlayer');
+    const currentAudio = document.getElementById('currentAudio');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    let currentlyPlayingCard = null;
+
+    // Popup functions
+    function showPopup() {
+      // Pause any currently playing card audio
+      if (currentlyPlayingCard) {
+        currentlyPlayingCard.classList.remove('flipped');
+        currentAudio.pause();
+        audioPlayer.style.display = 'none';
+      }
+      
+      document.getElementById("overlay").style.display = "block";
+      document.getElementById("popup").style.display = "block";
+      createConfetti();
+      
+      // Play background music for final surprise
+      backgroundMusic.currentTime = 0;
+      backgroundMusic.volume = 0.5;
+      backgroundMusic.play();
+    }
+
+    function hidePopup() {
+      document.getElementById("overlay").style.display = "none";
+      document.getElementById("popup").style.display = "none";
+      backgroundMusic.pause();
+    }
+
+    // Card flip with music
+    const cards = document.querySelectorAll('.card');
+    
+    cards.forEach(card => {
+      card.addEventListener('click', function() {
+        // If this card is already flipped, unflip it and stop music
+        if (this.classList.contains('flipped')) {
+          this.classList.remove('flipped');
+          currentAudio.pause();
+          audioPlayer.style.display = 'none';
+          currentlyPlayingCard = null;
+          return;
+        }
+        
+        // If another card is playing, unflip it and stop its music
+        if (currentlyPlayingCard && currentlyPlayingCard !== this) {
+          currentlyPlayingCard.classList.remove('flipped');
+        }
+        
+        // Flip this card
+        this.classList.add('flipped');
+        currentlyPlayingCard = this;
+        
+        // Get the song URL
+        const songUrl = this.getAttribute('data-song');
+        
+        // Create floating music notes
+        for (let i = 0; i < 5; i++) {
+          createMusicNote(this);
+        }
+        
+        // Play the audio
+        currentAudio.src = songUrl;
+        currentAudio.currentTime = 0;
+        currentAudio.volume = 0.7;
+        currentAudio.play();
+        audioPlayer.style.display = 'block';
+        
+        // Update the now playing text
+        const nowPlaying = document.querySelector('.now-playing');
+        const cardNumber = this.querySelector('.card-front').textContent;
+        nowPlaying.textContent = `Now Playing: Reason ${cardNumber}`;
+        
+        // Create confetti effect
+        createConfetti(this.getBoundingClientRect().x, this.getBoundingClientRect().y);
+      });
+    });
+
+    function createMusicNote(element) {
+      const note = document.createElement('div');
+      note.className = 'music-note';
+      note.innerHTML = '♪';
+      note.style.left = (element.getBoundingClientRect().x + element.offsetWidth/2) + 'px';
+      note.style.top = (element.getBoundingClientRect().y + element.offsetHeight/2) + 'px';
+      note.style.color = `hsl(${Math.random() * 60 + 330}, 100%, 70%)`;
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 3000);
+    }
+
+    function createConfetti(x, y) {
+      const colors = ['#ff0000', '#ff1493', '#ff69b4', '#ff8c00', '#ffd700', '#00ff00', '#00bfff', '#9400d3'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = (x || Math.random() * window.innerWidth) + 'px';
+        confetti.style.top = (y || -10) + 'px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = (5 + Math.random() * 10) + 'px';
+        confetti.style.height = (5 + Math.random() * 10) + 'px';
+        confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+    }
+
+    // Close player function
+    function closePlayer() {
+      audioPlayer.style.display = 'none';
+      currentAudio.pause();
+      if (currentlyPlayingCard) {
+        currentlyPlayingCard.classList.remove('flipped');
+        currentlyPlayingCard = null;
+      }
+    }
+
+    // Background music control
+    window.addEventListener('click', () => {
+      backgroundMusic.volume = 0.5;
+    }, { once: true });
+  </script>
+
+</body>
+</html>
